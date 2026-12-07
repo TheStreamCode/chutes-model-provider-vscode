@@ -159,8 +159,8 @@
     "@types/vscode": "1.106.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
-    "oxlint": "^1.95.0",
-    "prettier": "^3.10.1",
+    "oxlint": "^1.96.0",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2"
   },
   "overrides": {
