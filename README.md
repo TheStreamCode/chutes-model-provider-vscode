@@ -151,6 +151,10 @@ production bundle, and a VSIX content check. Press `F5` in VS Code to launch an 
 Host. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for details and [`docs/`](docs/) for the user guide and
 troubleshooting.
 
+## Related projects
+
+For a dedicated sidebar dashboard covering usage, quotas and rolling limits, see [Chutes Usage Monitor](https://github.com/TheStreamCode/chutes-usage-vscode). For a Chutes-native terminal coding agent, see [Chutes Build](https://github.com/TheStreamCode/chutes-build).
+
 ## Support
 
 Report reproducible defects in [GitHub Issues](https://github.com/TheStreamCode/chutes-model-provider-vscode/issues)
