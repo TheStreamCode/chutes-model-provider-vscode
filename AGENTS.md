@@ -28,7 +28,7 @@ enter this repository, its history, or the packaged VSIX.
 - `src/provider.ts`: VS Code provider implementation, model cache, streaming responses, and tool-call assembly.
 - `src/chutesClient.ts`: OpenAI-compatible model and chat-completion HTTP client.
 - `src/messageConverter.ts`: VS Code-to-OpenAI message and tool conversion.
-- `src/modelMapping.ts`: catalogue filtering and VS Code model metadata.
+- `src/modelMapping.ts`: Catalog filtering and VS Code model metadata.
 - `src/config.ts`: typed read of the `chutes.*` settings, re-read on every use.
 - `src/secrets.ts`: API-key access through VS Code `SecretStorage`.
 - `src/chatParticipant.ts`: `@chutes` usage and quota output.

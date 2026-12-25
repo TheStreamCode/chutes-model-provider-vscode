@@ -8,7 +8,7 @@ Use Chutes open-source models inside VS Code chat with streaming, tool calling, 
 
 ![Chutes models listed in the VS Code Language Models editor](https://raw.githubusercontent.com/TheStreamCode/chutes-model-provider-vscode/main/media/screenshot-models.png)
 
-Chutes Model Provider is a VS Code extension that connects the Chutes.ai model catalogue to the
+Chutes Model Provider is a VS Code extension that connects the Chutes.ai model Catalog to the
 Language Model Chat Provider API. It discovers every available model automatically, streams
 responses, supports tools in agent mode, and routes requests through Chutes' native model router when
 you do not want to pick a model yourself. It also exposes a **Chutes AI: Show Usage** command and the
@@ -44,10 +44,10 @@ Palette.
 
 ## Features
 
-- Automatic model discovery: the catalogue is fetched from the API, so new models appear without an
+- Automatic model discovery: the Catalog is fetched from the API, so new models appear without an
   extension update.
 - Auto (router): a virtual model that delegates selection to Chutes' native routing, with an inline
-  catalogue pool as fallback when no routing pool is configured.
+  Catalog pool as fallback when no routing pool is configured.
 - Native chat integration: models work in Ask, Edit, and Agent modes, and tool-capable models expose
   agent mode.
 - Vision: models that accept image input can read images attached to a chat.
@@ -168,8 +168,8 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). Pull requests must pass the required C
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Third-party marks and notices are described in
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+MIT — see [`LICENSE`](LICENSE). Third-party marks are described in [`TRADEMARKS.md`](TRADEMARKS.md)
+and notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ---
 

@@ -19,7 +19,7 @@
 
 - Use curated context windows for the PAYG non-TEE models whose Chutes rows omit `context_length`:
   DeepSeek V4.1 Flash and V4 Pro 1M, Qwen3.8 Max and GLM-5.3/GLM-5.2 Fast 1M, Qwen3.8-2.4T and
-  Kimi-K2.7 262k. Catalogue values still win.
+  Kimi-K2.7 262k. Catalog values still win.
 - Cap the fallback `maxOutputTokens` at 32k instead of using the full context window, so unknown
   models no longer report a doubled context total.
 
@@ -27,8 +27,7 @@
 
 ### Fixed
 
-- Use the GitHub repository as the Marketplace homepage. `vsce publish` rejected the previous
-  Marketplace URL because it resolves to the publisher page, not this extension.
+- Marketplace listing now links to the GitHub repository.
 
 ## [0.4.7] - 2026-11-08
 
@@ -40,7 +39,7 @@
 
 ### Fixed
 
-- Mark live catalogue models with no `supported_features` metadata as tool-capable. Chutes omits the
+- Mark live Catalog models with no `supported_features` metadata as tool-capable. Chutes omits the
   field for non-TEE models (for example GLM-5.3 and Kimi-K2.7-Code), so they now appear in agent
   mode instead of being treated as chat-only.
 - Skip usage windows that have no used, limit, or remaining values, so the uncapped monthly payload
@@ -54,7 +53,7 @@
   (`model-router-ten.vercel.app` answered `DEPLOYMENT_NOT_FOUND`), so every Auto
   request failed with an HTTP 404. Auto now sends Chutes' native routing alias
   `default` to the same OpenAI-compatible host as the other models, and steps
-  down once to a live inline pool built from the current catalogue (chat-capable
+  down once to a live inline pool built from the current Catalog (chat-capable
   models, picked by lowest time-to-first-token) when the account has no routing
   pool saved at chutes.ai/app → Model Routing. A saved pool takes priority.
 
@@ -68,7 +67,7 @@
 ### Fixed
 
 - Propagated model-list cancellation and prevented invalidated in-flight requests from restoring stale cache data.
-- Reserved `model-router` for the virtual **Auto (router)** entry so a catalogue collision cannot create duplicate
+- Reserved `model-router` for the virtual **Auto (router)** entry so a Catalog collision cannot create duplicate
   models or route a normal model through the router endpoint.
 - Corrected daily quota normalization for mixed unlimited/finite entries, negative API values, and account payloads
   that provide quota usage without a separate quota list.
@@ -80,8 +79,6 @@
 - Bounded model, account, error, streaming-event, tool-call, and quota-fallback payload processing; quota fallback
   requests now use limited concurrency.
 - Potentially expensive model-filter regular expressions now fall back to literal substring matching.
-- Pinned the VS Code API types to the declared minimum and added a high-severity dependency audit to the quality gate.
-- Documented the extension architecture, outbound request paths and endpoint validation behavior.
 
 ### Security
 
@@ -96,16 +93,9 @@
 
 - Cancelling a response mid-stream no longer emits half-assembled tool calls. Stopping the model while it was
   writing tool arguments could surface an `invalid arguments returned for tool …` error, or ask VS Code to run a
-  tool the user had just stopped; both are now dropped together with the cancelled stream.
+  tool the user had just stopped; both are now dropped together with the canceled stream.
 - Restored English copy for the **Auto (router)** entry in the model picker, which still carried an
   Italian description.
-
-### Changed
-
-- Documented the Open VSX distribution channel, which already serves the same published build, so VSCodium and
-  other Open VSX editors have a supported install path.
-- Recorded the historical release dates in this changelog and expanded the agent guide with the release,
-  packaging, and publishing procedure.
 
 ### Security
 
@@ -116,35 +106,24 @@
 
 ### Fixed
 
-- Validated model-catalogue and streaming payloads before exposing them to VS Code.
+- Validated model-Catalog and streaming payloads before exposing them to VS Code.
 - Preserved the final SSE event when a compatible server closes a stream without a trailing newline.
 - Rejected malformed or non-object tool arguments instead of invoking a tool with guessed input.
 - Propagated chat cancellation to every Chutes account request and refreshed the model cache immediately after configuration changes.
 
 ### Changed
 
-- Added a reproducible quality gate with TypeScript, Oxlint, Prettier, offline regression tests, production bundling, and VSIX-content verification.
-- Hardened GitHub Actions with minimal permissions, immutable action revisions, concurrency control, timeouts, and deterministic packaging.
-- Made the test bundle step portable across Windows and Linux runners by using esbuild's JavaScript API.
-- Added repository guidance, code ownership, improved contribution templates, and synchronized development, privacy, security, and user documentation.
 - Clarified the model, router, and account API trust boundaries and removed an unused account API request.
 
 ### Security
 
-- Enabled private vulnerability reporting and Dependabot security updates while keeping routine version-update PRs disabled.
 - Escaped API-provided Markdown values before rendering account and quota information in chat.
 
 ## [0.4.2] - 2026-07-13
 
 ### Changed
 
-- Improved legal documentation, trademark notices, third-party terms references, and metadata cleanup.
-
-## [0.4.1] - 2026-07-10
-
-### Changed
-
-- Upgraded TypeScript from `^6.0.3` to `^7.0.0` (resolved 7.0.2). No source or configuration changes were required.
+- Clarified trademark and third-party terms in the documentation.
 
 ## [0.4.0] - 2026-06-21
 
@@ -157,15 +136,11 @@
 ## [0.2.1] - 2026-06-18
 
 - Fixed: entering the API key could silently do nothing. Saving the key fired a model-list change event in the middle of resolving models, which discarded the result. The provider no longer fires that event while resolving; the list now refreshes only after the key is managed. Key entry is reliable.
-- Added screenshots to the README and Marketplace listing.
 
 ## [0.2.0] - 2026-06-18
 
 - Fixed: selecting **Chutes AI** under "Manage Models" now always opens the API-key input box. Previously, if you dismissed the first prompt, the field never reappeared on subsequent clicks.
 - The API-key box now opens directly on provider selection (no intermediate notification) and dedupes concurrent prompts.
-- Reworked the README and Marketplace copy (Quick Start, Features, Resources) and renamed the title to "Chutes AI Provider for GitHub Copilot Chat".
-- Added a Trademarks acknowledgment for the Chutes name and marks.
-- Removed the Open VSX badge — the extension targets VS Code's native chat.
 
 ## [0.1.0] - 2026-06-18
 

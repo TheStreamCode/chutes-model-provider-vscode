@@ -23,7 +23,7 @@ Chutes retired the standalone router at `model-router-ten.vercel.app`. Auto now
 sends the native alias `default` to `https://llm.chutes.ai/v1` and, if the
 account has no routing pool saved at [chutes.ai/app](https://chutes.ai/app)
 (Model Routing), steps down once to a live inline pool from the current
-catalogue (fastest warm model first).
+Catalog (fastest warm model first).
 
 - If `chutes.routerEndpoint` still points at the old Vercel host, clear the
   setting so it uses the new default (`https://llm.chutes.ai/v1`).
@@ -44,6 +44,6 @@ Only models with image input support can read images. Pick a vision-capable mode
 
 ## A custom endpoint response is rejected
 
-The extension rejects malformed catalogue rows, invalid tool calls and excessively large API or streaming payloads
+The extension rejects malformed Catalog rows, invalid tool calls and excessively large API or streaming payloads
 instead of guessing or processing unbounded data. Check that the endpoint follows the OpenAI-compatible response and
 SSE formats, emits valid JSON tool arguments, and terminates each SSE event with a blank line.
